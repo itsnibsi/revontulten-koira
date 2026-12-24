@@ -200,13 +200,13 @@ def _(t,q,u):
 def _(t,q,u):
     palette('day'); SKY['aur'].outputs[0].default_value=0; th=sm(q,.9,1.25); wind=sm(q,.2,.9)-th; a=W['a']; a.at(0,0,z0,.9); a.pose('stand',q,talk('a',q),(-.1,0,.1),arms=[(-.5,.3,-.3),(-2.9*wind-1.4*th,.15,-1.0*wind)],brow=.3); f=max(0,q-1.1)
     sx,sy,sz=(.35+5*f,-.5-2.6*f,z0+1.25+2.4*f-3.2*f*f) if f>0 else (.12-.12*wind,-.12+.35*wind,z0+1.05+.45*wind); W['stick'].location=(sx,sy,sz); W['stick'].rotation_euler=(f*9,.4,f*13)
-    d=W['d']; g=max(0,q-1.35); x,y=1.15+5*g,-.1-2.4*g; d.at(x,y,h1(x,y),hd(1,-.5) if g else .9); d.pose('run' if g else 'crouch',q,.5,(-.3,0,-.3)); look((2.9+.2*u,-3.3,z0+.8),(.55+.5*sm(u,.35,1),0,z0+.85),36,3.5)
+    d=W['d']; g=max(0,q-1.35); x,y=1.15+5*g,-.1-2.4*g; d.at(x,y,h1(x,y),hd(1,-.5) if g else .9); d.pose('run' if g else 'crouch',q,.5,(-.3,0,-.3)); e=sm(u,.30,.80); look((1.95+.25*u,-3.25,z0+.40),L3((-.30,-.25,z0+.98),(1.30,.35,z0+.80),e),33,3.5,roll=-.03+.04*e)
 @shot('03',3.0,M+['dog','stickg','fly'])
 def _(t,q,u):
     palette('day'); SKY['aur'].outputs[0].default_value=0; k=lp(-1,1,u); x,y=k*1.5,k*.5; zz=z0+.05+.95*(1-k*k); d=W['d']; d.at(x,y,zz,hd(1,.33),pitch=lp(-.35,.4,u)); d.pose('leap',q*.4,.9 if u<.52 else .25,(-.25*(1-u),0,0)); bpy.context.view_layer.update(); p=d.head.matrix_world@Vector((0,-.15,-.045)); f=max(0,.52-u); W['stick'].location=(p.x+f*2.2,p.y+f,p.z+f*1.4); W['stick'].rotation_euler=(f*15,f*6,.32+f*12); flies(q*.4,0,1,4); look((1.7-.4*u,-2.7,z0+.45),(x*.75,y,zz+.45),38,2.8)
 @shot('04',4.4,M+['ukki'],1,[('u1',.25)])
 def _(t,q,u):
-    palette('day'); SKY['aur'].outputs[0].default_value=0; a=W['u']; a.at(PX,PY,PZ,.62); a.pose('stand',q,talk('u',q),(-.05,0,.15),blinkf(q),.2,arms=[(.0,.12,-.2),(-2.55+.1*sin(q*7),-.55,-.35+.2*sin(q*7))]); look(L3((-10.2,5.2,PZ+1.35),(-10.7,5.9,PZ+1.4),u),(PX+.1,PY,PZ+1.38),66,3.5)
+    palette('day'); SKY['aur'].outputs[0].default_value=0; a=W['u']; a.at(PX,PY,PZ,.62); a.pose('stand',q,talk('u',q),(-.05,0,.15),blinkf(q),.2,arms=[(-1.95,.10,-1.75),(-2.55+.1*sin(q*7),-.55,-.35+.2*sin(q*7))],grip=.1); look(L3((-9.15,6.7,PZ+.95),(-9.75,7.1,PZ+1.02),sm(u)),(PX+.55,PY+.25,PZ+1.30),46,3.5,roll=.02)
 @shot('05',3.4,M+['dog','aino','stickg'],1,[('a2',.9)])
 def _(t,q,u):
     palette('day'); SKY['aur'].outputs[0].default_value=0; a=W['a']; tl=talk('a',q); e=sm(q,.1,.5); a.at(0,0,z0,.15); a.pose('stand',q,tl,(-.12,.06,-.95*e),blinkf(q+.4),.5,arms=[(-2.5*e+.1*sin(q*9)*e,.2-.75*e,-.3),(-.4,.15,-.3)]); d=W['d']; d.at(.62,-.08,z0,-.15); d.pose('sit',q,.25,(0,.1*sin(q*2),.2+.2*sin(q*1.4)),wag=.7); bpy.context.view_layer.update(); p=d.head.matrix_world@Vector((0,-.15,-.045)); W['stick'].location=p; W['stick'].rotation_euler=(0,0,.05); look((.35+.1*u,-2.35,z0+.8),(.27,0,z0+.82),42,2.8)
@@ -231,7 +231,7 @@ def _(t,q,u):
     on=1 if q>.35 else 0; W['s'].set(0,0,15.5,q,on,16,2.7); up=sm(t,.7,4.6)*3.1; a=W['a']; a.at(-.3+.1*sin(q),0,z0+up,.1+q*.1); a.pose('float' if q>.7 else 'stand',q,talk('a',q),(.25,.1*sin(q*2),0),brow=.9,wind=.15); d=W['d']; jump=abs(sin(max(0,q-1.2)*4))*.45*(q>1.2); d.at(2.9,-.7,z0-.02+jump,-1.2); d.pose('stand' if q<1.2 else 'leap',q,.8*(sin(q*17)>.2),(-.55,0,0),amp=.4,wag=0); swirl((0,0,z0),q,2.0,6,on); look((1.3,-5.4,z0+.5+.3*u),(.5,0,z0+1.45+up*.42),25,5,roll=.012*sin(t*29))
 @shot('12',3.2,M+['aino','dog','ship','motes'])
 def _(t,q,u):
-    W['s'].set(0,0,17,q,1,17.5,2.7); a=W['a']; a.at(0,0,z0+1.9+q*.55,-1.2); a.pose('float',q,.5,(.55,0,0),brow=1,wind=.05); k=min(1,q/1.9); x=2.6*(1-k)+.62*k; d=W['d']; h_=4*k*(1-k)*.35+1.35*sm(k,0,.85); fall=max(0,q-1.95); d.at(x+fall*.5,-.3*(1-k),z0+h_-2.6*fall*fall if z0+h_-2.6*fall*fall>z0 else z0,-1.45,pitch=-.55*(1-fall)); d.pose('leap',q,.9 if q<1.9 else .15,(-.3,0,0)); swirl((0,0,z0),q,2.,6,1); look((-1.6,-5.0,z0+.9+.25*u),(.45,0,z0+1.95),30,4,roll=.02*sin(t*23)*u)
+    W['s'].set(0,0,17,q,1,17.5,2.7); a=W['a']; a.at(0,0,z0+1.9+q*.55,-1.2); a.pose('float',q,.5,(.55,0,0),brow=1,wind=.05); k=min(1,q/1.9); x=2.6*(1-k)+.62*k; d=W['d']; h_=4*k*(1-k)*.35+1.35*sm(k,0,.85); fall=max(0,q-1.95); d.at(x+fall*.5,-.3*(1-k),z0+h_-2.6*fall*fall if z0+h_-2.6*fall*fall>z0 else z0,-1.45,pitch=-.55*(1-fall)); d.pose('leap',q,.9 if q<1.9 else .15,(-.3,0,0)); swirl((0,0,z0),q,2.,6,1); look((-1.7,-5.6,z0+.7+.25*u),(.50,0,z0+2.05),26,4,roll=.02*sin(t*23)*u)
 @shot('13',3.0,M+['ukki'],1,[('u2',.7)])
 def _(t,q,u):
     a=W['u']; e=sm(q,0,.6); a.at(PX-.35*(1-e),PY+.5*(1-e),PZ,.62); a.pose('stand',q,talk('u',q),(-.35,0,.1),brow=1,arms=[(-.3,.2,-.6),(-1.7*e,.3,-.4)]); SKY['fill'].color=(.4,1,.88); SKY['fill'].energy=2.6+.8*sin(q*17); look(L3((-10.6,6.3,PZ+1.1),(-11.6,7.6,PZ+1.35),sm(u)),(PX+.05,PY,PZ+1.5),40,2.8,roll=-.05)
@@ -316,7 +316,7 @@ def _(t,q,u):
     # caught: she turns for the child, the roots close, she digs in and is dragged back all the same
     k=.62*sm(q,.0,.7)+.38*sm(q,.7,1.25); spirits(q,((0,-4.8),(-2.5,-5.4),(2.5,-5.4)),up=lp(1.45,1.0,sm(q,.9,1.5))); d=W['d']; hv=max(0,sin((q-1.25)*4.4))**1.5*(q>1.25)*(1-sm(q,3.2,3.5)); yk=sm(q,3.25,3.5)      # hv: each lunge against the roots; yk: the yank that floors her
     y=lp(-1.6,.55,sm(q,.25,1.05))-lp(0,1.35,sm(q,1.55,3.3))+.30*hv-.45*yk; d.at(0,y,IZ-.03*yk,lp(0,pi,sm(q,.05,.40)),1,pitch=.13*hv-.05*yk+.05*sin(q*19)*sm(q,1.1,1.4)*(1-yk),roll=.09*sin(q*8.3)*sm(q,1.1,1.5)*(1-.6*yk)); d.pose('run' if .3<q<1.0 else 'crouch',q,(.35+.65*hv)*sm(q,1.0,1.3),(lp(-.22,.10,hv)+.34*yk,.22*sin(q*6.1)*sm(q,1.1,1.5)*(1-yk),.52*sin(q*8.3+1)*sm(q,1,1.4)*(1-.7*yk)),wag=0,brow=1,blink=yk>.5 and q<3.75); d.aura(.12)
-    bound(q,k,.008+.012*hv,-1.55,sm(q,1.2,1.7)); leaves((0,-1.5,IZ+.1),q-.35,2.,1.3,1.6); swirl((0,y,IZ),q,.7,.8,.35*sm(q,1,1.5),2); fo=sm(q,.7,1.6); look(L3((2.9,1.9,IZ+.42),(1.95,1.25-.35*u,IZ+.36),fo),(.0,lp(-.55,y-.25,fo),IZ+lp(.62,.47,fo)),lp(27,31,fo),3.2,roll=.035+.03*hv+.02*sin(q*23)*(yk>0)*(1-sm(q,3.5,3.9)))
+    bound(q,k,.008+.012*hv,-1.55,sm(q,1.2,1.7)); leaves((0,-1.5,IZ+.1),q-.35,2.,1.3,1.6); swirl((0,y,IZ),q,.7,.8,.35*sm(q,1,1.5),2); fo=sm(q,.7,1.6); look(L3((2.9,1.9,IZ+.42),(1.95,1.25-.35*u,IZ+.36),fo),(.0,lp(-.55,y-.25,fo),IZ+lp(.62,.58,fo)),lp(27,28,fo),3.2,roll=.035+.03*hv+.02*sin(q*23)*(yk>0)*(1-sm(q,3.5,3.9)))
 @shot('282',2.8,I+['aino','motes'],1)
 def _(t,q,u):
     # behind the glass: pounding, calling, unheard

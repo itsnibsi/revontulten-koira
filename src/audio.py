@@ -270,8 +270,13 @@ if PART=='sfx':
     np.save('audio/sfx.npy',rev(sfx,1.7,.22)); print('sfx ok'); sys.exit()
 inside=(T['19'],T['31']); vin=bus(); duck=np.zeros(N,'f4')
 G=dict(a=1.,u=1.,h=1.05,l=1.1)
+def dialogue(i):
+    """a dialogue chain: rumble out, mud down, presence up, soft compression, de-ess; level kept, so lip sync and balance stay"""
+    w=wave.open(f'vo/{i}.wav'); y=np.frombuffer(w.readframes(w.getnframes()),'<i2')/32768; lo,mud,pr=dict(a=(130,380,3600),u=(75,240,2800),h=(85,260,3000),l=(60,220,2500))[i[0]]
+    z=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-af',f'highpass=f={lo},equalizer=f={mud}:t=q:w=1.1:g=-2.5,equalizer=f={pr}:t=q:w=.9:g=2.2,treble=g=1.5:f=9000,acompressor=threshold=.09:ratio=2.6:attack=6:release=110:knee=4,deesser=i=.25','-f','f32le','-'],input=y.astype('<f4').tobytes(),capture_output=True,check=True).stdout,'<f4').astype('f8')
+    z=np.pad(z,(0,max(0,len(y)-len(z))))[:len(y)]; act=lambda q:np.sqrt((q[np.abs(q)>np.abs(q).max()*.05]**2).mean()); return z*act(y)/act(z)
 for i,a in L:
-    w=wave.open(f'vo/{i}.wav'); y=np.frombuffer(w.readframes(w.getnframes()),'<i2')/32768; g=G[i[0]]*{'l5':.6,'l3':1.2}.get(i,1); put(vin if inside[0]<=a<inside[1] or i[0]=='h' and i!='h7' else vox,y,a,g*1.25,dict(a=-.1,u=.1,h=0,l=.0)[i[0]]); s=int(a*SR); duck[max(0,s-7000):s+len(y)+7000]=1
+    y=dialogue(i); g=G[i[0]]*{'l5':.6,'l3':1.2}.get(i,1); put(vin if inside[0]<=a<inside[1] or i[0]=='h' and i!='h7' else vox,y,a,g*1.25,dict(a=-.1,u=.1,h=0,l=.0)[i[0]]); s=int(a*SR); duck[max(0,s-7000):s+len(y)+7000]=1
 k=np.hanning(9600); k/=k.sum(); M=1<<int(np.ceil(np.log2(N+9600))); duck=np.fft.irfft(np.fft.rfft(duck,M)*np.fft.rfft(k,M),M)[4800:4800+N]
 norm=lambda b,p:b/np.percentile(np.abs(b),99.7)*p
 m=norm(np.load('audio/mus.npy'),.42)*(1-.62*duck); s=norm(np.load('audio/sfx.npy'),.42)*(1-.45*duck); v=rev(vox,.7,.07)+rev(vin,1.3,.15,4500)

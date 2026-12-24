@@ -1,0 +1,17 @@
+__pycache__/
+cache/
+frames*/
+out/
+reels/
+qc/
+test/
+venv/
+voice_model/
+ai/*
+!ai/music/
+!ai/sfx/
+audio/*
+!audio/picks.json
+*.mp4
+*.wav
+!vo/*.wav

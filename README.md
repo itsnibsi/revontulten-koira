@@ -4,9 +4,8 @@ An animated short of a little over three minutes, in Finnish with Finnish and En
 
 Aino and her dog Halla watch a shooting star over a lake in the north. Then the star stops.
 
-**Status:** in production. The jailbreak has just been restaged, and the final render has not been made yet.
-
-**Watch it:** when it is finished, download `revontulten-koira.mp4` from the [latest release](../../releases/latest).
+**Watch it:** download the film from the [latest release](../../releases/latest). `revontulten-koira-web.mp4` is the
+smaller file for watching and sharing; `revontulten-koira.mp4` is the master.
 Subtitles are inside the file (English is on by default) and also there as `.srt`.
 
 ![Still from the film](still.jpg)
@@ -26,7 +25,7 @@ home PC, and the effects mix generated sound with free recordings.
 | Sound effects | CC0 recordings from [OpenGameArt](https://opengameart.org) (dog barks, creature sounds, forest, wind) and NumPy synthesis |
 | Grade, titles, encode | ffmpeg |
 
-`shots.py` is the storyboard: one function per shot. The steps, run from the project root: `vox.py` and `voxalt.py`
+The [shot list](docs/shot-list.md) says what every shot is for. `shots.py` is the storyboard: one function per shot. The steps, run from the project root: `vox.py` and `voxalt.py`
 (voices), `hear.py` and `pick.py` (checking and choosing takes), `music.py`, `audio.py` with `score`, `sfx` and `mix`, `worker.py` in Blender with each of `C I S F N M`, and
 then `post.py`. The AI models are not in this repository; the finished voice takes, the chosen music and the CC0 recordings are.
 Render with `BLENDER=/path/to/blender bash src/run.sh M I S N F C`.

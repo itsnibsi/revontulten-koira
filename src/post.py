@@ -5,7 +5,8 @@ sys.path.insert(0,'src'); from lines import LINES
 src=open('src/shots.py',encoding='utf8').read(); S=[]; two=eval(re.search(r"if s\['id'\] in (\[.*?\])",src)[1])
 for m in re.finditer(r"@shot\('(\d+)',([\d.]+),([^\n]*)",src):
     fl=re.search(r'flash=([\d.]+)',m[3]); S.append(dict(id=m[1],n=round(float(m[2])*24),step=2 if m[1] in two else 1,flash=float(fl[1]) if fl else None))
-act=lambda i:'day' if i<='05' else 'title' if i=='06' else 'night' if i<='18' else 'ship' if i<='30' else 'sky' if i<='34' else 'dawn'
+act=lambda i:_act(i[:2])   # 301 belongs with 30
+_act=lambda i:'day' if i<='05' else 'title' if i=='06' else 'night' if i<='18' else 'ship' if i<='30' else 'sky' if i<='34' else 'dawn'
 GR={'day':"curves=r='0/0.02 0.5/0.53 1/1':g='0/0.015 0.5/0.51 1/0.99':b='0/0.05 0.5/0.48 1/0.93',eq=saturation=1.08:contrast=1.03",
 'title':"curves=b='0/0.05 0.5/0.5 1/0.97',eq=saturation=1.08",
 'night':"curves=r='0/0.02 0.5/0.47 1/0.97':g='0/0.02 0.5/0.51 1/0.99':b='0/0.06 0.5/0.54 1/1',eq=saturation=1.1:contrast=1.07:brightness=0.012",
@@ -32,16 +33,17 @@ def seg(s):
     if i=='35': v+=',fade=in:st=0:d=0.8'
     if i=='39': v+=f",fade=out:st={D-.7:.3f}:d=0.7"
     v+=",pad=1920:1080:0:138:black,format=yuv420p[v]"
-    r=subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',lst,'-filter_complex',v,'-map','[v]','-frames:v',str(s['n']),'-r','24','-c:v','libx264','-threads','2','-preset','faster','-crf','18','-g','48',f'out/seg_{i}.mp4'],capture_output=True,text=True)
+    r=subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',lst,'-filter_complex',v,'-map','[v]','-frames:v',str(s['n']),'-r','24','-c:v','libx264','-threads','2','-preset','medium','-crf','15','-g','48',f'out/seg_{i}.mp4'],capture_output=True,text=True)
     return f"{i} ok" if r.returncode==0 else f"{i} ERR {r.stderr[-400:]}"
 def srt(lang):
     t=json.load(open('audio/time.json')); dur=json.load(open('vo/dur.json')); X={l[0]:l for l in LINES}; tc=lambda x:'%02d:%02d:%02d,%03d'%(x//3600,x//60%60,x%60,round(x%1*1000)%1000); L=t['L']; o=''
     for k,(i,a) in enumerate(L): e=min(a+max(1.3,dur[i]+.45),L[k+1][1]-.05 if k+1<len(L) else 1e9); o+=f"{k+1}\n{tc(a)} --> {tc(e)}\n{X[i][2 if lang=='fi' else 3]}\n\n"
     open(f'out/revontulten-koira.{lang}.srt','w',encoding='utf8').write(o)
 if __name__=='__main__':
-    want=sys.argv[1:]; todo=[s for s in S if not want or s['id'] in want]
+    want=sys.argv[1:]; todo=[s for s in S if not want or s['id'] in want]   # 'join' only joins the finished segments
     with ThreadPoolExecutor(2) as ex: res=list(ex.map(seg,todo))
     print('; '.join(res))
+    if want==['join']: want=[]
     if not want and all(r.endswith('ok') for r in res):
         open('out/all.txt','w').write(''.join(f"file 'seg_{s['id']}.mp4'\n" for s in S)); srt('fi'); srt('en')
-        subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i','out/all.txt','-i','audio/mix.wav','-i','out/revontulten-koira.fi.srt','-i','out/revontulten-koira.en.srt','-map','0:v','-map','1:a','-map','2','-map','3','-c:v','copy','-af','loudnorm=I=-16:TP=-1.5:LRA=14','-ar','48000','-c:a','aac','-b:a','320k','-c:s','mov_text','-metadata:s:a:0','language=fin','-metadata:s:s:0','language=fin','-metadata:s:s:1','language=eng','-disposition:s:1','default','-metadata','title=Revontulten koira','-shortest','-movflags','+faststart','out/revontulten-koira.mp4'],check=True); print('FILM OK',os.path.getsize('out/revontulten-koira.mp4')/1e6,'MB')
+        subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i','out/all.txt','-i','audio/mix.wav','-i','out/revontulten-koira.fi.srt','-i','out/revontulten-koira.en.srt','-map','0:v','-map','1:a','-map','2','-map','3','-c:v','copy','-af','alimiter=limit=0.84:level=false','-ar','48000','-c:a','aac','-b:a','320k','-c:s','mov_text','-metadata:s:a:0','language=fin','-metadata:s:s:0','language=fin','-metadata:s:s:1','language=eng','-disposition:s:1','default','-metadata','title=Revontulten koira','-t',str(sum(x['n'] for x in S)/24),'-movflags','+faststart','out/revontulten-koira.mp4'],check=True); print('FILM OK',os.path.getsize('out/revontulten-koira.mp4')/1e6,'MB')

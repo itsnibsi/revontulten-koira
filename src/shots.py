@@ -95,6 +95,7 @@ def stage(gs,s_=''):
     W['a'].tear.hide_render=True; 
     if 'int' in G: W['glass'].hide_render='int' not in gs; W['key'].data.energy=0
     W['u'].medal.scale=(0,0,0); W['d'].aura(0); W['d'].root.scale=(1,)*3; W['a'].scarfon(True) if 'aino' in gs else 0
+    SKY['fillo'].rotation_euler=SKY.setdefault('fr0',SKY['fillo'].rotation_euler.copy())
     inn='int' in gs or 'cor' in gs; palette('ship' if inn else 'space' if 'sea' in gs else 'night')
     if inn: SKY['sun'].energy=0; SKY['fill'].energy=.12
     SKY['aur'].outputs[0].default_value=0 if inn else 1.4
@@ -229,10 +230,10 @@ def _(t,q,u):
     e=sm(u,0,.9); s=W['s']; s.set(lp(16,0,e),lp(130,15,e),lp(70,16.5,e),q,.0); SKY['aur'].outputs[0].default_value=1.6; W['a'].at(-.4,0,z0,pi); W['a'].pose('stand',q,look=(-.5*e,0,0),wind=.6+.35*e); W['d'].at(.5,0,z0,pi); W['d'].pose('crouch',q,.5,(-.6*e,0,0),wag=0); look((.4,-4.6,z0+.35),(0,8,lp(9,9.5,e)),19,9,focus=5,roll=.05*u+.012*sin(t*31)*e)
 @shot('11',4.6,M+['aino','dog','ship','motes'],1,[('a5',1.7)],flash=.35)
 def _(t,q,u):
-    on=1 if q>.35 else 0; W['s'].set(0,0,15.5,q,on,16,2.7); up=sm(t,.7,4.6)*3.1; a=W['a']; a.at(-.3+.1*sin(q),0,z0+up,.1+q*.1); a.pose('float' if q>.7 else 'stand',q,talk('a',q),(.25,.1*sin(q*2),0),brow=.9,wind=.15); d=W['d']; jump=abs(sin(max(0,q-1.2)*4))*.45*(q>1.2); d.at(2.9,-.7,z0-.02+jump,-1.2); d.pose('stand' if q<1.2 else 'leap',q,.8*(sin(q*17)>.2),(-.55,0,0),amp=.4,wag=0); swirl((0,0,z0),q,2.0,6,on); look((1.3,-5.4,z0+.5+.3*u),(.5,0,z0+1.45+up*.42),25,5,roll=.012*sin(t*29))
+    on=1 if q>.35 else 0; SKY['fill'].color=(.62,1,.93); SKY['fillo'].rotation_euler=(1.15,0,-.15); SKY['fill'].energy=lp(.3,2.6,sm(q,.35,.7)); W['s'].set(0,0,15.5,q,on,16,2.7); up=sm(t,.7,4.6)*3.1; a=W['a']; a.at(-.3+.1*sin(q),0,z0+up,.1+q*.1); a.pose('float' if q>.7 else 'stand',q,talk('a',q),(.25,.1*sin(q*2),0),brow=.9,wind=.15); d=W['d']; jump=abs(sin(max(0,q-1.2)*4))*.45*(q>1.2); d.at(2.9,-.7,z0-.02+jump,-1.2); d.pose('stand' if q<1.2 else 'leap',q,.8*(sin(q*17)>.2),(-.55,0,0),amp=.4,wag=0); swirl((0,0,z0),q,2.0,6,on); look((1.3,-5.4,z0+.5+.3*u),(.5,0,z0+1.45+up*.42),25,5,roll=.012*sin(t*29))
 @shot('12',3.2,M+['aino','dog','ship','motes'])
 def _(t,q,u):
-    W['s'].set(0,0,17,q,1,17.5,2.7); a=W['a']; a.at(0,0,z0+1.9+q*.55,-1.2); a.pose('float',q,.5,(.55,0,0),brow=1,wind=.05); k=min(1,q/1.9); x=2.6*(1-k)+.62*k; d=W['d']; h_=4*k*(1-k)*.35+1.35*sm(k,0,.85); fall=max(0,q-1.95); d.at(x+fall*.5,-.3*(1-k),z0+h_-2.6*fall*fall if z0+h_-2.6*fall*fall>z0 else z0,-1.45,pitch=-.55*(1-fall)); d.pose('leap',q,.9 if q<1.9 else .15,(-.3,0,0)); swirl((0,0,z0),q,2.,6,1); look((-1.7,-5.6,z0+.7+.25*u),(.50,0,z0+2.05),26,4,roll=.02*sin(t*23)*u)
+    SKY['fill'].color=(.62,1,.93); SKY['fillo'].rotation_euler=(1.15,0,-.5); SKY['fill'].energy=2.6; W['s'].set(0,0,17,q,1,17.5,2.7); a=W['a']; a.at(0,0,z0+1.9+q*.55,-1.2); a.pose('float',q,.5,(.55,0,0),brow=1,wind=.05); k=min(1,q/1.9); x=2.6*(1-k)+.62*k; d=W['d']; h_=4*k*(1-k)*.35+1.35*sm(k,0,.85); fall=max(0,q-1.95); d.at(x+fall*.5,-.3*(1-k),z0+h_-2.6*fall*fall if z0+h_-2.6*fall*fall>z0 else z0,-1.45,pitch=-.55*(1-fall)); d.pose('leap',q,.9 if q<1.9 else .15,(-.3,0,0)); swirl((0,0,z0),q,2.,6,1); look((-1.7,-5.6,z0+.7+.25*u),(.50,0,z0+2.05),26,4,roll=.02*sin(t*23)*u)
 @shot('13',3.0,M+['ukki'],1,[('u2',.7)])
 def _(t,q,u):
     a=W['u']; e=sm(q,0,.6); a.at(PX-.35*(1-e),PY+.5*(1-e),PZ,.62); a.pose('stand',q,talk('u',q),(-.35,0,.1),brow=1,arms=[(-.3,.2,-.6),(-1.7*e,.3,-.4)]); SKY['fill'].color=(.4,1,.88); SKY['fill'].energy=2.6+.8*sin(q*17); look(L3((-10.6,6.3,PZ+1.1),(-11.6,7.6,PZ+1.35),sm(u)),(PX+.05,PY,PZ+1.5),40,2.8,roll=-.05)
@@ -290,8 +291,8 @@ def _(t,q,u):
 @shot('26',6.4,I+['dog','aliens'],1,[('h2',1.2),('l3',4.2)])
 def _(t,q,u):
     A=W['A']
-    for a,(x,y) in zip(A,((0,-4.6),(-2.7,-6),(2.7,-6))): a.root.location=(x,y,IZ); a.root.rotation_euler=(0,0,pi); a.pose(q,talk('l',q) if a is A[0] else 0,.25*sm(q,4,4.6) if a is A[0] else 0)
-    d=W['d']; y=lp(.55,-1.6,min(1,q/3.6)); d.at(0,y,IZ,0); d.pose('walk' if q<3.6 else 'stand',q,talk('h',q),(-.3,0,0),wag=0); setemit(d.star,2.5); W['key'].location=(2.0,y-1.1,IZ+1.3); W['key'].data.energy=48; look((5.2-.7*sm(u),lp(-1.5,-2.6,sm(u,0,.6)),IZ+.45),(0,lp(-2.1,-3.0,sm(u,0,.6)),IZ+2.02),18.5,5,focus=4.4)
+    for a,(x,y) in zip(A,((0,-4.6),(-2.7,-6),(-1.9,-7.4))): a.root.location=(x,y,IZ); a.root.rotation_euler=(0,0,pi); a.pose(q,talk('l',q) if a is A[0] else 0,.25*sm(q,4,4.6) if a is A[0] else 0)
+    d=W['d']; y=lp(.55,-1.6,min(1,q/3.6)); d.at(0,y,IZ,0); d.pose('walk' if q<3.6 else 'stand',q,talk('h',q),(-.3,0,0),wag=0); setemit(d.star,2.5); W['key'].location=(2.0,y-1.1,IZ+1.3); W['key'].data.energy=48; look((5.2-.7*sm(u),lp(-1.5,-2.6,sm(u,0,.6)),IZ+.45),(0,lp(-2.1,-3.0,sm(u,0,.6)),IZ+2.02),16.5,5,focus=4.4)
 @shot('27',4.6,I+['dog','motes'],1,[('h3',.6)])
 def _(t,q,u):
     d=W['d']; d.at(0,-1.6,IZ,0); d.pose('stand',q,talk('h',q),(-.12,0,0),wag=0); g=sm(q,1.5,4.4); d.aura(.25*g); swirl((0,-1.7,IZ),q,.7,1.4,g,2); look((.15,-3.45+.3*u,IZ+.62),(0,-2,IZ+.655),45,2.4)
@@ -401,7 +402,7 @@ def _(t,q,u):
 def _(t,q,u):
     palette('dawn'); SKY['aur'].outputs[0].default_value=.0; flies(q,-6,4,9); e=sm(u); look(L3((-5,-2,z0+1.5),(3,-15,z0+8.5),e),L3((-12,14,3.2),(-5,30,12),e),27,11)
 for s in S:
-    if s['id'] in ['36']: s['step']=2
+    if s['id'] in ['']: s['step']=2
 T0={}; _t=0
 for s in S: T0[s['id']]=_t; s['t0']=_t; s['n']=round(s['dur']*24); _t+=s['n']/24
 TOTAL=_t

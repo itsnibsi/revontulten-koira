@@ -367,6 +367,12 @@ def _(t,q,u):
     for i,R_ in enumerate(W['roots']):
         k=sm(q,.15+.05*i,1.1)*(1-sm(q,1.9+.07*i,3.2)); x=(-3.3,-2.4,-1.3,-.75,.8,1.35,2.5,3.4)[i]; sd=1 if x>0 else -1; b=Vector((x,-6.7+.35*(i%3),IZ)); w=.16*sin(q*5+i*1.7); R_.draw([b,b+Vector((.25*sd,0,.9)),b+Vector((.35*sd+w,.15,1.9)),b+Vector((-.05*sd+w,.75,2.75)),b+Vector((-.35*sd+w*1.4,1.35,2.65))],.10,k,.10,1,q)
     swirl((0,-5.4,IZ),q,1.6,2.6,.5,1); look(L3((-1.0,-.4,IZ+1.0),(-.55,-1.5,IZ+1.65),sm(u)),(.0,-5.5,IZ+lp(2.72,3.18,sm(u))),lp(25,30,sm(u)),3.5,roll=.05*(1-go))
+@shot('304',2.75,I+['aliens','motes'],1)
+def _(t,q,u):
+    # behind the leader's back, one of the small ones waves goodbye. Nobody is supposed to see it.
+    A=W['A']; L_=A[0]; L_.root.location=(-1.30,-4.7,IZ); L_.root.rotation_euler=(0,0,-.35); L_.pose(q*.6,0,.03); setglow(L_.gm,3); tn=sm(q,1.95,2.35); L_.head.rotation_quaternion=L_.head.rotation_quaternion@rz(.75*tn).to_quaternion()
+    a=A[1]; up=sm(q,.55,.85)*(1-sm(q,1.98,2.14)); pk=sm(q,.1,.35)*(1-sm(q,.5,.75)); a.root.location=(.35,-5.6,IZ); a.root.rotation_euler=(0,0,pi); a.pose(q*.8,0,.13*up,wave=(1,up,sin((q-.8)*15)*sm(q,.8,.95))); a.head.rotation_quaternion=a.head.rotation_quaternion@(rz(.70*pk+.12*up)@rx(-.10*up)).to_quaternion(); A[2].root.location=(0,0,IZ-90)
+    W['key'].location=(1.1,-2.9,IZ+2.3); W['key'].data.energy=42; swirl((.4,-5.4,IZ),q,.9,2.2,.35,1); look((.75-.10*u,-1.9,IZ+2.0),(-.12,-5.5,IZ+2.26),29,4,focus=3.7)
 # ================= ACT 4 sky
 def ride(q,mouth=0,am=0,look_=(0,0,0),brow=.6,mode='run'):
     d=W['d']; d.pose(mode,q*.62,mouth,look_,wag=.15); d.aura(1.25); bpy.context.view_layer.update(); k=d.root.scale.x; p=d.body.matrix_world@Vector((0,.045,.150)); a=W['a']; a.at(p.x,p.y,p.z-.33,d.root.rotation_euler.z); a.root.rotation_euler=d.root.rotation_euler; a.pose('ride',q,am,(-.25,0,.0),blinkf(q),brow,wind=.95)

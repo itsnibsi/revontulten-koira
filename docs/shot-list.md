@@ -63,22 +63,23 @@ Times follow `src/shots.py`. "Why" is the reason the shot is in the film; a shot
 | 301 | 2:21.2 | 3.4 s | Profile, close | Nose to palm. Quiet. |  |
 | 302 | 2:24.6 | 4.4 s | Side, wide to close | Second blow. Through. The hug: her chin over Aino, eyes shut. |  |
 | 303 | 2:29.0 | 4.0 s | Low, slow rise | The leader could strike. It lets them go, angry. |  |
+| 304 | 2:33.0 | 2.8 s | Two-shot, still | Behind the leader's back a small spirit waves goodbye. Someone up there is on Halla's side. |  |
 
 ## Act 6: the sky
 
 | Shot | Start | Length | Camera | Why | Line |
 |---|---|---|---|---|---|
-| 31 | 2:33.0 | 5.0 s | Very wide, then following | Out of the ship, falling. | Pidä kiinni, Aino! |
-| 32 | 2:38.0 | 5.4 s | Side close | "Trust me." | Me putoamme! / Luota minuun. |
-| 33 | 2:43.5 | 5.4 s | Wide, tracking | The aurora becomes a road. |  |
-| 34 | 2:48.9 | 4.6 s | Very wide, from home | The ship goes. A light comes down. |  |
+| 31 | 2:35.8 | 5.0 s | Very wide, then following | Out of the ship, falling. | Pidä kiinni, Aino! |
+| 32 | 2:40.8 | 5.4 s | Side close | "Trust me." | Me putoamme! / Luota minuun. |
+| 33 | 2:46.2 | 5.4 s | Wide, tracking | The aurora becomes a road. |  |
+| 34 | 2:51.6 | 4.6 s | Very wide, from home | The ship goes. A light comes down. |  |
 
 ## Act 7: morning
 
 | Shot | Start | Length | Camera | Why | Line |
 |---|---|---|---|---|---|
-| 35 | 2:53.5 | 5.4 s | Two-shot, dawn | "Can you still talk?" | Halla, osaatko sinä vielä puhua? |
-| 36 | 2:58.9 | 3.6 s | Close-up | She looks left, looks right. "Hau." | Hau. |
-| 37 | 3:02.5 | 4.6 s | Porch, wide | Porridge. Everything is normal again. | Tulkaa syömään puuroa, molemmat! |
-| 38 | 3:07.0 | 9.6 s | Slow push in | Grandpa is Agent Six. "Nothing to report." | Agentti kuusi. Raportoi. / Ei mitään raportoitavaa. |
-| 39 | 3:16.6 | 7.5 s | Wide, crane up | Morning. Credits. |  |
+| 35 | 2:56.2 | 5.4 s | Two-shot, dawn | "Can you still talk?" | Halla, osaatko sinä vielä puhua? |
+| 36 | 3:01.6 | 3.6 s | Close-up | She looks left, looks right. "Hau." | Hau. |
+| 37 | 3:05.2 | 4.6 s | Porch, wide | Porridge. Everything is normal again. | Tulkaa syömään puuroa, molemmat! |
+| 38 | 3:09.8 | 9.6 s | Slow push in | Grandpa is Agent Six. "Nothing to report." | Agentti kuusi. Raportoi. / Ei mitään raportoitavaa. |
+| 39 | 3:19.4 | 7.5 s | Wide, crane up | Morning. Credits. |  |

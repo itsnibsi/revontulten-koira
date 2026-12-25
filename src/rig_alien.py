@@ -20,7 +20,7 @@ class Alien(ghib.Alien):
             if nm(o) in(k+'body',k+'leaf'): toroot(o,s.root); bind(o,bw,s.sk.o)
             elif nm(o) in(k+'arm',k+'hand'): toroot(o,s.root); bind(o,aw,s.sk.o)
         s.b.parent=s.root; s.head.parent=s.root; s.head.rotation_mode='QUATERNION'; s.root.scale=sc; s.hb=Vector((0,0,2.68))
-    def pose(s,t,talk=0,tilt=0,raise_=0,anger=0):
+    def pose(s,t,talk=0,tilt=0,raise_=0,anger=0,wave=None):   # wave=(side,amount,swing): one hand up
         if not hasattr(s,'e0'): s.e0=[(o,o.scale.copy(),o.rotation_euler.copy()) for o in s.head.children if o.name.split('.')[0] in('al%de'%s.i,'al%dp'%s.i)]
         for o,sc_,ro in s.e0: x=1 if o.location.x>0 else -1; o.scale=(sc_.x*(1+.12*anger),sc_.y,sc_.z*(1-.42*anger)); o.rotation_euler=(ro.x,ro.y-x*.62*anger,ro.z)
         k=s.i*1.7; P={}; base=Vector((.05*sin(t*.8+k),.03*sin(t*.6+k),.10+.06*sin(t*1.5+k))); p=Vector((0,0,.42))+base; yw=.10*sin(t*.5+k)
@@ -29,6 +29,8 @@ class Alien(ghib.Alien):
         for x,n in sL:
             r=min(1.6,raise_); ph=t*1.2+k+x*.4; sh=pc+Qc@(Vector(s.B['u'+n][0])-Vector(s.B['s3'][0])+Vector((0,0,.05*r))); u=smooth(r/1.05)
             Qu=Qc@Euler((-(r*.78)-.09*sin(ph),x*(-.10-.05*sin(ph*.7)),x*.55*min(1.5,r))).to_matrix(); Qf=Qu@rx(-.10*sin(ph-.7)-.55*sin(pi*u)*(1-u*.3)-.22*u)@rz(x*.10*u); Qh=Qf@rx(.30*(1-u)*(.5+.5*sin(ph-1.4))-.45*u+.35*sin(pi*u)-.12*sin(ph-1.4))
+            if wave and x==wave[0] and wave[1]>0:
+                g=wave[1]; mix=lambda a,b:a.to_quaternion().slerp(b.to_quaternion(),g).to_matrix(); U_=Qc@Euler((-.30,-x*.30,0)).to_matrix(); F_=U_@rx(-2.05)@rz(x*.2)@ry(.30*wave[2]); Qu,Qf,Qh=mix(Qu,U_),mix(Qf,F_),mix(Qh,F_@ry(.45*wave[2])@rx(-.1))
             e=sh+Qu@(Vector(s.B['f'+n][0])-Vector(s.B['u'+n][0])); w=e+Qf@(Vector(s.B['h'+n][0])-Vector(s.B['f'+n][0])); P['u'+n]=(Qu,sh); P['f'+n]=(Qf,e); P['h'+n]=(Qh,w); H.append(w+Qh@Vector((0,0,-.12)))
         rm=Matrix.LocRotScale(s.root.location,s.root.rotation_euler,s.root.scale); s.hand=[rm@h for h in H]
         s.sk.show(P); Qt,pt=P['s4']; q=t-.35; s.head.location=pt+Qt@Vector((0,0,2.68-2.12))+Vector((.012*sin(q*.8+k),0,.012*sin(q*1.5+k))); s.head.rotation_quaternion=(rz(.10*sin(q*.5+k)+yw*.5)@rx(.10+.11*talk+.05*sin(q+k)-.06*raise_)@ry(tilt+.09*sin(q*.7+k))).to_quaternion()

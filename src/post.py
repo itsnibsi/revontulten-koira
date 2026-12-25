@@ -24,7 +24,7 @@ def seg(s):
     if i=='15': v+=",curves=all='0/0 0.3/0.37 0.7/0.77 1/1'"
     if s['flash'] is not None: v+=f",eq=eval=frame:brightness='if(gte(t,{s['flash']}),0.85*exp(-(t-{s['flash']})*5.5),0)'"
     if i=='06': v+=','+dt('REVONTULTEN KOIRA',FB,104,'h*0.36',2.7,6.8,'0xFFF6DC')+','+dt('Dog of the Northern Lights',FI,40,'h*0.36+130',3.4,6.8,'0xDDF5EE')
-    if i=='39': v+=','+dt('LOPPU',FB,104,'h*0.055',1.0,4.0,'0x232A52',.5,'white@0.5')+','+dt('Revontulten koira',FB,60,'h*0.10',4.2,7.4,'0x232A52',.5,'white@0.5')+','+dt('Kuvat ja animaatio  ·  Blender ja Python',FB,36,'h*0.10+84',4.3,7.4,'0x232A52',.5,'white@0.5')+','+dt('Tekoälyäänet  ·  VoxCPM2        Tekoälymusiikki  ·  ACE-Step',FB,34,'h*0.10+134',4.4,7.4,'0x232A52',.5,'white@0.5')
+    if i=='39': v+=','+dt('LOPPU',FB,104,'h*0.055',1.0,4.0,'0x232A52',.5,'white@0.5')+','+dt('Revontulten koira',FB,60,'h*0.10',4.2,7.4,'0x232A52',.5,'white@0.5')+','+dt('Ohjaus  ·  Nico Hämäläinen',FB,42,'h*0.10+80',4.25,7.4,'0x232A52',.5,'white@0.5')+','+dt('Kuvat ja animaatio  ·  Blender ja Python',FB,34,'h*0.10+140',4.3,7.4,'0x232A52',.5,'white@0.5')+','+dt('Tekoälyäänet  ·  VoxCPM2        Tekoälymusiikki  ·  ACE-Step',FB,34,'h*0.10+188',4.4,7.4,'0x232A52',.5,'white@0.5')
     v+=",noise=alls=3:allf=t"
     if i=='01': v+=',fade=in:st=0:d=1.2'
     if i=='18': v+=f",fade=out:st={D-.4:.3f}:d=0.4:c=white"

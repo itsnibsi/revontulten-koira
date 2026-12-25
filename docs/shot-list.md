@@ -33,7 +33,7 @@ Times follow `src/shots.py`. "Why" is the reason the shot is in the film; a shot
 |---|---|---|---|---|---|
 | 15 | 0:59.7 | 5.0 s | Tracking, side | The run. Music falls to one held note, breath and heartbeat. |  |
 | 16 | 1:04.7 | 3.6 s | Tracking, behind | She closes on the beam. |  |
-| 17 | 1:08.3 | 4.4 s | Wide, held | The leap. The music comes back. |  |
+| 17 | 1:08.3 | 4.4 s | Wide, then closing in | The leap. The music comes back. |  |
 | 18 | 1:12.7 | 3.0 s | Straight up the beam | Weightless. |  |
 
 ## Act 4: the ship
@@ -47,7 +47,7 @@ Times follow `src/shots.py`. "Why" is the reason the shot is in the film; a shot
 | 23 | 1:35.3 | 6.2 s | Low, slow rise | The order. | Kolme vuotta sinä vahdit lasta. Luovuta hänet meille. |
 | 24 | 1:41.5 | 4.2 s | Low close-up, girl behind | Halla speaks. It sounds like betrayal. | Tehtävä on suoritettu. |
 | 25 | 1:45.7 | 4.2 s | Extreme close-up | "You are my friend." One tear. | Ei. Sinä olet minun ystäväni. |
-| 26 | 1:49.9 | 6.4 s | Wide, low | Halla walks to the leader. One mistake. | Teitte vain yhden virheen. / Minkä virheen? |
+| 26 | 1:49.9 | 6.4 s | Side, low, wide | Halla walks to the leader. Small against tall. One mistake. | Teitte vain yhden virheen. / Minkä virheen? |
 | 27 | 1:56.3 | 4.6 s | Frontal close-up | "You let the child give me a name." | Annoitte lapsen antaa minulle nimen. |
 
 ## Act 5: the breakout
@@ -61,14 +61,14 @@ Times follow `src/shots.py`. "Why" is the reason the shot is in the film; a shot
 | 291 | 2:15.7 | 2.5 s | Tracking, wide | Straight through the spirits. |  |
 | 30 | 2:18.2 | 3.0 s | Side, wide | First blow. It only cracks. |  |
 | 301 | 2:21.2 | 3.4 s | Profile, close | Nose to palm. Quiet. |  |
-| 302 | 2:24.6 | 4.4 s | Side, wide | Second blow. Through. Reunion. |  |
+| 302 | 2:24.6 | 4.4 s | Side, wide to close | Second blow. Through. The hug: her chin over Aino, eyes shut. |  |
 | 303 | 2:29.0 | 4.0 s | Low, slow rise | The leader could strike. It lets them go, angry. |  |
 
 ## Act 6: the sky
 
 | Shot | Start | Length | Camera | Why | Line |
 |---|---|---|---|---|---|
-| 31 | 2:33.0 | 5.0 s | Very wide | Out of the ship, falling. | Pidä kiinni, Aino! |
+| 31 | 2:33.0 | 5.0 s | Very wide, then following | Out of the ship, falling. | Pidä kiinni, Aino! |
 | 32 | 2:38.0 | 5.4 s | Side close | "Trust me." | Me putoamme! / Luota minuun. |
 | 33 | 2:43.5 | 5.4 s | Wide, tracking | The aurora becomes a road. |  |
 | 34 | 2:48.9 | 4.6 s | Very wide, from home | The ship goes. A light comes down. |  |

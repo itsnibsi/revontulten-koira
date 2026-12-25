@@ -21,8 +21,8 @@ CUES={ # seconds, bpm, key, description
 '3_abduction':(28,80,'D Minor',B+'dark suspense, low tremolo strings, ominous cellos and basses, eerie wordless female choir, rising tension, ending with a massive brass and timpani hit'),
 '4_chase':(32,152,'D Minor',B+'urgent chase, driving taiko drums, fast staccato strings ostinato, bold french horns heroic melody, relentless energy'),
 '5_ship':(50,60,'C Minor',B+'mysterious eerie suspense, glass harmonica, bowed vibraphone, sparse low piano notes, whispering choir, cold and otherworldly, slow'),
-'6_betrayal':(22,63,'A Minor',B+'heartbreaking, solo cello lament with quiet piano and strings, sorrowful, intimate, slowly turning to resolve'),
-'7_transform':(24,140,'D Major',B+'triumphant awakening, building strings and snare roll, explosive full brass fanfare, epic choir, soaring heroic theme'),
+'6_betrayal':(36,63,'A Minor',B+'heartbreaking, solo cello lament with quiet piano and strings, sorrowful, intimate, slowly turning to resolve'),
+'7_transform':(36,140,'D Major',B+'triumphant awakening, building strings and snare roll, explosive full brass fanfare, epic choir, soaring heroic theme'),
 '8_flight':(36,132,'D Major',B+'soaring flight above the clouds, sweeping violins melody, galloping strings, bright french horns, cymbal swells, exhilarating and free'),
 '9_dawn':(22,80,'G Major',B+'peaceful sunrise after a long night, solo piano and flute, warm strings, gentle, nostalgic, hopeful'),
 '10_secret':(28,96,'E Minor',B+'mischievous mysterious twist, plucked double bass, bassoon, light pizzicato, celesta, sly and comic, then a warm final orchestral cadence with harp glissando')}
